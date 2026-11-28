@@ -60,7 +60,7 @@ input[type=range]{width:100%}
 <div class="row">Counters<div id="list" style="display:flex;flex-direction:column;gap:6px"></div><button id="add" style="padding:10px;border-radius:10px;border:1px dashed var(--dim);background:transparent;color:var(--fg);font-size:.95rem">Add counter</button></div>
 <div class="row">Theme<div class="seg" id="segTheme"><button data-v="auto">Auto</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div>
 <div class="row">Dial side<div class="seg" id="segHand"><button data-v="left">Left</button><button data-v="right">Right</button></div></div>
-<div class="row">Swipe direction<div class="seg" id="segDir"><button data-v="up">Up adds</button><button data-v="down">Down adds</button></div></div>
+<div class="row">Swipe direction<div class="seg" id="segDir"><button data-v="down">Down adds</button><button data-v="up">Up adds</button></div></div>
 <div class="row"><span>Sensitivity: <b id="pxl"></b> px per HP</span><input type="range" id="px" min="4" max="40" step="1"></div>
 <button id="close">Done</button>
 </div></div>
@@ -82,7 +82,7 @@ input[type=range]{width:100%}
 <script>
 (function(){
 var K="hp-counter-v1";
-var S={px:10,hand:"right",theme:"auto",dir:"up",counters:[{id:1,name:"HP",hp:0}],active:1};
+var S={px:10,hand:"right",theme:"auto",dir:"down",counters:[{id:1,name:"HP",hp:0}],active:1};
 try{var r=JSON.parse(localStorage.getItem(K)||"null");if(r){["px","hand","theme","dir"].forEach(function(k){if(r[k]!==undefined)S[k]=r[k];});
  if(Array.isArray(r.counters)&&r.counters.length){S.counters=r.counters;S.active=r.active;}
  else if(typeof r.hp==="number")S.counters[0].hp=r.hp;}}catch(e){}
@@ -119,7 +119,7 @@ function drawDial(){
   cx.strokeStyle=fg;cx.lineCap="round";
   var n=Math.ceil(h/2/S.px)+2,c0=Math.round(F);
   for(var i=c0-n;i<=c0+n;i++){
-    var y=cy-(S.dir==="down"?-1:1)*(i-F)*S.px,mj=i%10===0,md=i%5===0;
+    var y=cy+(S.dir==="down"?-1:1)*(i-F)*S.px,mj=i%10===0,md=i%5===0;
     cx.globalAlpha=mj?1:md?.8:.5;cx.lineWidth=mj?3:md?2.4:1.6;
     var len=sw*(mj?0.62:md?0.44:0.28);
     cx.beginPath();cx.moveTo(right?sx+sw-8:sx+8,y);cx.lineTo((right?sx+sw-8:sx+8)+dir*len,y);cx.stroke();
@@ -247,3 +247,4 @@ layout();
 </script>
 </body>
 </html>
+
