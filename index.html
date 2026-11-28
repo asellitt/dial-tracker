@@ -13,10 +13,12 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--fg);font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
 #zone{position:absolute;top:0;bottom:0;width:33.333%;touch-action:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-#mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+#mid{position:absolute;inset:0;padding:0 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+[data-hand="right"] #mid{right:33.333%}
+[data-hand="left"] #mid{left:33.333%}
 #delta{height:3rem;font-size:2.6rem;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums;opacity:0;transition:opacity .15s;margin-bottom:.6rem}
 #delta.on{opacity:1}
-#win{pointer-events:auto;position:relative;width:min(42vw,260px);height:min(28vw,190px);border-radius:22px;border:2px solid var(--line);background:var(--panel);overflow:hidden;cursor:pointer}
+#win{pointer-events:auto;position:relative;width:100%;max-width:360px;height:min(30vw,200px);border-radius:22px;border:2px solid var(--line);background:var(--panel);overflow:hidden;cursor:pointer}
 #wc{position:absolute;inset:0;width:100%;height:100%;display:block}
 #win::before,#win::after{content:"";position:absolute;left:0;right:0;height:28%;z-index:2;pointer-events:none}
 #win::before{top:0;background:linear-gradient(var(--panel),transparent)}
@@ -133,7 +135,7 @@ function draw(){drawWin();drawDial();}
 function paint(){applyPalette();if(!act)F=S.hp;$("name").textContent=cur().name;draw();}
 function layout(){
   var right=S.hand==="right";
-  zone.style.right=right?"0":"auto";zone.style.left=right?"auto":"0";
+  document.documentElement.setAttribute("data-hand",S.hand);zone.style.right=right?"0":"auto";zone.style.left=right?"auto":"0";
   gear.style.left=right?"12px":"auto";gear.style.right=right?"auto":"12px";
   if(S.theme==="auto")document.documentElement.removeAttribute("data-theme");
   else document.documentElement.setAttribute("data-theme",S.theme);
